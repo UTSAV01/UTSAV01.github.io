@@ -1,0 +1,365 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utsav | Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent1:#5b8cff;
+      --accent2:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --muted: #9aa7bf;
+      --radius:16px;
+      --maxw:1000px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#071329 0%, #071726 100%); color:#e6eef8; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.5;
+      padding-bottom:60px;
+    }
+    .container{max-width:var(--maxw); margin:40px auto; padding:24px;}
+
+    header.hero{
+      display:flex; gap:24px; align-items:center; background:linear-gradient(90deg,var(--accent1), var(--accent2)); padding:36px; border-radius:20px; box-shadow:0 10px 30px rgba(12,20,34,0.6);
+      transform: translateY(0); animation:heroEnter .8s ease both;
+    }
+    @keyframes heroEnter{from{opacity:0; transform:translateY(20px) scale(.99)} to{opacity:1; transform:none}}
+
+    .avatar{width:120px; height:120px; border-radius:14px; background:linear-gradient(135deg, rgba(255,255,255,0.08), transparent); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:28px; color:white; box-shadow:0 6px 18px rgba(11,20,34,0.6);}
+    .hero-text h1{margin:0; font-size:28px; letter-spacing:0.4px}
+    .hero-text p{margin:6px 0 0 0; color:#ffffff;}
+
+    .grid{display:grid; grid-template-columns:1fr 360px; gap:24px; margin-top:24px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:20px; border-radius:var(--radius); box-shadow:0 6px 18px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03); opacity:0; transform:translateY(10px); transition:all .45s cubic-bezier(.2,.9,.2,1)}
+    .card.show{opacity:1; transform:none}
+    .card h2{margin:0 0 10px 0; color:#eaf2ff}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{background:var(--glass); padding:6px 10px; border-radius:999px; color:#ffffff; font-size:13px}
+
+    .skills{display:flex; gap:12px; flex-wrap:wrap}
+    .skill{background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:12px; color:var(--muted); font-weight:600}
+
+    .services{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}
+    .service{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.02); transition:transform .25s ease, box-shadow .25s ease}
+    .service:hover{transform:translateY(-6px); box-shadow:0 12px 28px rgba(11,20,34,0.6)}
+
+    pre{background:rgba(0,0,0,0.25); padding:12px; border-radius:8px; overflow:auto; color:#dff4ff}
+
+    footer{max-width:var(--maxw); margin:40px auto 80px; text-align:center; color:var(--muted);}
+
+    /* small screens */
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .hero{flex-direction:row} .avatar{width:96px;height:96px}}
+
+    /* floating contact card */
+    .contact{position:sticky; top:24px}
+    .contact .card{display:flex; flex-direction:column; gap:8px}
+    .contact .cta{background:linear-gradient(90deg,var(--accent1),var(--accent2)); padding:10px; border-radius:10px; text-align:center; color:#04203a; font-weight:700}
+
+    /* subtle entrance animation delays */
+    .delay-1{transition-delay:.08s}.delay-2{transition-delay:.14s}.delay-3{transition-delay:.22s}.delay-4{transition-delay:.3s}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="avatar">U</div>
+      <div class="hero-text">
+        <h1>Utsav — Data Entry · Python Automation · Simple Coding</h1>
+        <p>Computer Science graduate helping businesses & students save time with clean data and reliable automation.</p>
+        <div style="margin-top:12px" class="tags">
+          <div class="tag">Fast delivery</div>
+          <div class="tag">Confidential</div>
+          <div class="tag">Readable code</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid" id="main">
+      <section>
+        <div class="card delay-1" id="about">
+          <h2>About Me</h2>
+          <p>Hi — I’m <strong>Utsav</strong>, a Computer Science graduate focused on practical solutions:
+          <ul>
+            <li>Accurate data entry & Excel workflows</li>
+            <li>Python automation for repetitive tasks</li>
+            <li>Simple coding, debugging, and small web pages</li>
+          </ul>
+          I prioritize clarity, quick turnaround, and secure handling of client data.</p>
+        </div>
+
+        <div class="card delay-2" id="skills">
+          <h2>Skills</h2>
+          <div class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Pandas / OpenPyXL</div>
+            <div class="skill">Web Scraping</div>
+            <div class="skill">Google Sheets</div>
+            <div class="skill">HTML / CSS</div>
+            <div class="skill">Data Cleaning</div>
+          </div>
+        </div>
+
+        <div class="card delay-3" id="services">
+          <h2>Services</h2>
+          <div class="services">
+            <div class="service">
+              <strong>Data Entry</strong>
+              <p>PDF → Excel, Excel cleanup, image to text, data collection.</p>
+            </div>
+            <div class="service">
+              <strong>Python Automation</strong>
+              <p>PDF conversion, file renaming, report generators, reminders, scraping.</p>
+            </div>
+            <div class="service">
+              <strong>Simple Coding</strong>
+              <p>Assignments, debugging, mini projects, HTML/CSS pages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card delay-4" id="samples">
+          <h2>Sample Code</h2>
+          <p><strong>PDF → CSV (example)</strong></p>
+          <pre>import tabula
+
+tabula.convert_into("input.pdf", "output.csv", output_format="csv", pages='all')</pre>
+
+          <p><strong>Simple scraper</strong></p>
+          <pre>import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+html = requests.get(url).text
+soup = BeautifulSoup(html, "html.parser")
+for title in soup.find_all("h2"):
+    print(title.text)</pre>
+        </div>
+      </section>
+
+      <aside class="contact">
+        <div class="card">
+          <h3 style="margin:0">Contact</h3>
+          <p style="margin:6px 0 0 0; color:var(--muted)">Email: <a href="mailto:chaudharyutsav2002@gmail.com" style="color:inherit; text-decoration:underline">chaudharyutsav2002@gmail.com</a></p>
+          <p style="margin:4px 0 0 0; color:var(--muted)">Phone: <a href="tel:+917505357609" style="color:inherit; text-decoration:underline">+91 75053 57609</a></p>
+          <div style="margin-top:10px; display:flex; gap:8px">
+            <a class="cta" href="mailto:chaudharyutsav2002@gmail.com">Message me</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0">Pricing (sample)</h3>
+          <ul style="margin:8px 0 0 16px; color:var(--muted)">
+            <li>PDF → Excel: ₹300–₹700</li>
+            <li>Python automation script: ₹700–₹1,500</li>
+            <li>Small coding task / debugging: ₹300–₹800</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Built by Utsav — Email: chaudharyutsav2002@gmail.com | Phone: +91 75053 57609</p>
+    </footer>
+  </div>
+
+  <script>
+    // simple scroll reveal for cards
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+  </script>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Utsav | Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --accent1:#5b8cff;
+      --accent2:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --muted: #9aa7bf;
+      --radius:16px;
+      --maxw:1000px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#071329 0%, #071726 100%); color:#e6eef8; -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale; line-height:1.5;
+      padding-bottom:60px;
+    }
+    .container{max-width:var(--maxw); margin:40px auto; padding:24px;}
+
+    header.hero{
+      display:flex; gap:24px; align-items:center; background:linear-gradient(90deg,var(--accent1), var(--accent2)); padding:36px; border-radius:20px; box-shadow:0 10px 30px rgba(12,20,34,0.6);
+      transform: translateY(0); animation:heroEnter .8s ease both;
+    }
+    @keyframes heroEnter{from{opacity:0; transform:translateY(20px) scale(.99)} to{opacity:1; transform:none}}
+
+    .avatar{width:120px; height:120px; border-radius:14px; background:linear-gradient(135deg, rgba(255,255,255,0.08), transparent); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:28px; color:white; box-shadow:0 6px 18px rgba(11,20,34,0.6);}
+    .hero-text h1{margin:0; font-size:28px; letter-spacing:0.4px}
+    .hero-text p{margin:6px 0 0 0; color:#ffffff;}
+
+    .grid{display:grid; grid-template-columns:1fr 360px; gap:24px; margin-top:24px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:20px; border-radius:var(--radius); box-shadow:0 6px 18px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03); opacity:0; transform:translateY(10px); transition:all .45s cubic-bezier(.2,.9,.2,1)}
+    .card.show{opacity:1; transform:none}
+    .card h2{margin:0 0 10px 0; color:#eaf2ff}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{background:var(--glass); padding:6px 10px; border-radius:999px; color:#ffffff; font-size:13px}
+
+    .skills{display:flex; gap:12px; flex-wrap:wrap}
+    .skill{background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:12px; color:var(--muted); font-weight:600}
+
+    .services{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}
+    .service{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.02); transition:transform .25s ease, box-shadow .25s ease}
+    .service:hover{transform:translateY(-6px); box-shadow:0 12px 28px rgba(11,20,34,0.6)}
+
+    pre{background:rgba(0,0,0,0.25); padding:12px; border-radius:8px; overflow:auto; color:#dff4ff}
+
+    footer{max-width:var(--maxw); margin:40px auto 80px; text-align:center; color:var(--muted);}
+
+    /* small screens */
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .hero{flex-direction:row} .avatar{width:96px;height:96px}}
+
+    /* floating contact card */
+    .contact{position:sticky; top:24px}
+    .contact .card{display:flex; flex-direction:column; gap:8px}
+    .contact .cta{background:linear-gradient(90deg,var(--accent1),var(--accent2)); padding:10px; border-radius:10px; text-align:center; color:#04203a; font-weight:700}
+
+    /* subtle entrance animation delays */
+    .delay-1{transition-delay:.08s}.delay-2{transition-delay:.14s}.delay-3{transition-delay:.22s}.delay-4{transition-delay:.3s}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="avatar">U</div>
+      <div class="hero-text">
+        <h1>Utsav — Data Entry · Python Automation · Simple Coding</h1>
+        <p>Computer Science graduate helping businesses & students save time with clean data and reliable automation.</p>
+        <div style="margin-top:12px" class="tags">
+          <div class="tag">Fast delivery</div>
+          <div class="tag">Confidential</div>
+          <div class="tag">Readable code</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid" id="main">
+      <section>
+        <div class="card delay-1" id="about">
+          <h2>About Me</h2>
+          <p>Hi — I’m <strong>Utsav</strong>, a Computer Science graduate focused on practical solutions:
+          <ul>
+            <li>Accurate data entry & Excel workflows</li>
+            <li>Python automation for repetitive tasks</li>
+            <li>Simple coding, debugging, and small web pages</li>
+          </ul>
+          I prioritize clarity, quick turnaround, and secure handling of client data.</p>
+        </div>
+
+        <div class="card delay-2" id="skills">
+          <h2>Skills</h2>
+          <div class="skills">
+            <div class="skill">Python</div>
+            <div class="skill">Pandas / OpenPyXL</div>
+            <div class="skill">Web Scraping</div>
+            <div class="skill">Google Sheets</div>
+            <div class="skill">HTML / CSS</div>
+            <div class="skill">Data Cleaning</div>
+          </div>
+        </div>
+
+        <div class="card delay-3" id="services">
+          <h2>Services</h2>
+          <div class="services">
+            <div class="service">
+              <strong>Data Entry</strong>
+              <p>PDF → Excel, Excel cleanup, image to text, data collection.</p>
+            </div>
+            <div class="service">
+              <strong>Python Automation</strong>
+              <p>PDF conversion, file renaming, report generators, reminders, scraping.</p>
+            </div>
+            <div class="service">
+              <strong>Simple Coding</strong>
+              <p>Assignments, debugging, mini projects, HTML/CSS pages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card delay-4" id="samples">
+          <h2>Sample Code</h2>
+          <p><strong>PDF → CSV (example)</strong></p>
+          <pre>import tabula
+
+tabula.convert_into("input.pdf", "output.csv", output_format="csv", pages='all')</pre>
+
+          <p><strong>Simple scraper</strong></p>
+          <pre>import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+html = requests.get(url).text
+soup = BeautifulSoup(html, "html.parser")
+for title in soup.find_all("h2"):
+    print(title.text)</pre>
+        </div>
+      </section>
+
+      <aside class="contact">
+        <div class="card">
+          <h3 style="margin:0">Contact</h3>
+          <p style="margin:6px 0 0 0; color:var(--muted)">Email: <a href="mailto:chaudharyutsav2002@gmail.com" style="color:inherit; text-decoration:underline">chaudharyutsav2002@gmail.com</a></p>
+          <p style="margin:4px 0 0 0; color:var(--muted)">Phone: <a href="tel:+917505357609" style="color:inherit; text-decoration:underline">+91 75053 57609</a></p>
+          <div style="margin-top:10px; display:flex; gap:8px">
+            <a class="cta" href="mailto:chaudharyutsav2002@gmail.com">Message me</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0">Pricing (sample)</h3>
+          <ul style="margin:8px 0 0 16px; color:var(--muted)">
+            <li>PDF → Excel: ₹300–₹700</li>
+            <li>Python automation script: ₹700–₹1,500</li>
+            <li>Small coding task / debugging: ₹300–₹800</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Built by Utsav — Email: chaudharyutsav2002@gmail.com | Phone: +91 75053 57609</p>
+    </footer>
+  </div>
+
+  <script>
+    // simple scroll reveal for cards
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+  </script>
+</body>
+</html>
+>>>>>>> 3dac20418d8ee79a1246672977be57167a9bf338
